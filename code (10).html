@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Catálogo de Bianchi - ULTRAMOTORS</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+  /* Reset y base */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #121212;
+    color: #e0e0e0;
+    min-height: 100vh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Barra superior */
+  #topbar {
+    background-color: #000000;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    gap: 1rem;
+  }
+
+  #btn-add-product {
+    background:#ff5722;
+    border:none;
+    color:white;
+    padding:0.5rem 1rem;
+    border-radius: 30px;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow: 0 0 8px #ff5722cc;
+    transition: background-color 0.3s;
+    font-size:1rem;
+    user-select:none;
+  }
+  #btn-add-product:hover {
+    background-color: #e64a19;
+  }
+
+  #topbar .title-text {
+    flex-grow: 1;
+    font-weight: 900;
+    font-family: monospace, monospace;
+    font-size: 1.6rem;
+    color: #ff5722;
+    letter-spacing: 0.15em;
+    text-align: center;
+    text-shadow:
+      0 0 6px #ff5722cc,
+      0 0 12px #ff7043cc;
+    user-select:none;
+  }
+
+  #topbar .contact-info {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 1px;
+    color: #ff4d00;
+    white-space: nowrap;
+    user-select:none;
+  }
+
+  /* Header principal */
+  header {
+    padding: 1.5rem 1rem 0.5rem;
+    text-align: center;
+    border-bottom: 1px solid #2c2c2c;
+    margin-bottom: 1rem;
+  }
+  header h1 {
+    font-size: 2.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #ff5722;
+    text-shadow: 0 0 6px #ff5722aa;
+    margin: 0;
+    user-select: none;
+  }
+  header p {
+    font-size: 1.15rem;
+    font-weight: 400;
+    margin: 0.3rem 0 1rem;
+    color: #ccc;
+  }
+
+  /* Barra de búsqueda */
+  .search-bar {
+    margin: 0 auto 2rem;
+    max-width: 400px;
+  }
+  .search-bar input {
+    width: 100%;
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+    border-radius: 40px;
+    border: 2px solid #333;
+    background-color: #1f1f1f;
+    color: #eee;
+    outline-offset: 2px;
+    transition: border-color 0.3s;
+  }
+  .search-bar input::placeholder {
+    color: #888;
+  }
+  .search-bar input:focus {
+    border-color: #ff5722;
+    box-shadow: 0 0 8px #ff5722aa;
+  }
+
+  /* Navegación categorías */
+  nav {
+    background-color: #181818;
+    padding: 0.75rem 0;
+    text-align: center;
+    border-radius: 40px;
+    width: 95vw;
+    max-width: 1000px;
+    margin: 0 auto 3rem;
+    box-shadow: 0 0 15px #ff5722aa;
+    user-select: none;
+  }
+  nav button {
+    background-color: #2a2a2a;
+    border: none;
+    color: #e0e0e0;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.5rem 1.3rem;
+    border-radius: 25px;
+    margin: 0 0.35rem;
+    cursor: pointer;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    user-select: none;
+  }
+  nav button:hover:not(.active) {
+    background-color: #ff7043;
+    box-shadow: 0 0 8px #ff7043cc;
+    color: #fff;
+  }
+  nav button.active {
+    background-color: #ff5722;
+    box-shadow: 0 0 10px #ff5722ff;
+    color: white;
+    cursor: default;
+  }
+
+  /* Contenedor principal */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto 3rem;
+    padding: 0 1rem;
+  }
+
+  /* Grid productos */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(300px,1fr));
+    gap: 2rem;
+  }
+
+  /* Tarjetas de productos */
+  .product-card {
+    background-color: #1e1e1e;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 8px #000 inset;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+    position: relative;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 24px #ff57225a;
+  }
+  .product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 2px solid #ff5722;
+  }
+  .product-info {
+    padding: 1rem 1rem 2.5rem 1rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .product-info h3 {
+    margin: 0 0 0.6rem;
+    color: #ff5722;
+    font-weight: 700;
+    font-size: 1.3rem;
+    text-shadow: 0 0 4px #ff5722aa;
+  }
+  .product-info p {
+    flex-grow: 1;
+    color: #bbb;
+    margin: 0 0 1rem 0;
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+  .price {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: #ffa040;
+    letter-spacing: 0.04em;
+    text-shadow: 0 0 3px #ffa040aa;
+  }
+
+  /* Botón eliminar producto */
+  .btn-delete {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #bb3600;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    font-size: 1.1rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+  }
+  .btn-delete:hover {
+    opacity: 1;
+  }
+
+  /* Botón comprar */
+  .btn-buy {
+    position: absolute;
+    bottom: 12px;
+    right: 52px; /* desplazado a la izquierda del eliminar */
+    background-color: #ff5722;
+    color: white;
+    border: none;
+    padding: 0.45rem 1rem;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    box-shadow: 0 0 6px #ff5722cc;
+    transition: background-color 0.3s ease;
+    user-select: none;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-buy:hover {
+    background-color: #e64a19;
+    text-decoration: none;
+    color: white;
+  }
+
+  /* Modal fondo y contenedor */
+  #modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right:0;
+    bottom: 0;
+    background-color: rgba(18,18,18,0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 1rem;
+  }
+  #modal-overlay.show {
+    display: flex;
+  }
+  #modal {
+    background-color: #222;
+    border-radius: 15px;
+    max-width: 480px;
+    width: 100%;
+    padding: 1.5rem;
+    box-shadow: 0 0 20px #ff5722bb;
+    color: #eee;
+    position: relative;
+  }
+
+  #modal h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: #ff5722;
+    text-align: center;
+    text-shadow: 0 0 6px #ff5722cc;
+    user-select: none;
+  }
+
+  #modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  #modal label {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  #modal input[type="text"],
+  #modal textarea,
+  #modal select {
+    border-radius: 8px;
+    border: none;
+    padding: 0.5rem 0.7rem;
+    font-size: 1rem;
+    background-color: #121212;
+    color: #eee;
+    resize: vertical;
+  }
+  #modal textarea {
+    min-height: 60px;
+  }
+
+  #modal input[type="text"]:focus,
+  #modal textarea:focus,
+  #modal select:focus {
+    outline: 2px solid #ff5722;
+  }
+
+  .modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .modal-buttons button {
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.5rem 1.5rem;
+    border-radius: 30px;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s, color 0.3s;
+    user-select: none;
+  }
+  .modal-buttons button:first-child {
+    background-color: #605f5f;
+    color: #ddd;
+  }
+  .modal-buttons button:first-child:hover {
+    background-color: #787878;
+  }
+  .modal-buttons button:last-child {
+    background-color: #ff5722;
+    color: white;
+  }
+  .modal-buttons button:last-child:hover {
+    background-color: #e64a19;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 1rem;
+    color: #555;
+    font-size: 0.9rem;
+    border-top: 1px solid #222;
+    user-select: none;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .product-grid {
+      grid-template-columns: 1fr;
+    }
+    nav {
+      width: 90vw;
+      padding: 1rem 0;
+    }
+    nav button {
+      margin: 0.3rem 0.2rem;
+      font-size: 0.95rem;
+    }
+    #topbar .title-text {
+      font-size: 1.3rem;
+    }
+    #btn-add-product {
+      font-size: 0.9rem;
+      padding: 0.4rem 1rem;
+    }
+    #topbar {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  }
+</style>
+</head>
+<body>
+<!-- Barra superior -->
+<div id="topbar" aria-label="Barra superior con agregar producto, título y contacto">
+  <button id="btn-add-product" aria-haspopup="dialog" aria-controls="modal" title="Agregar producto nuevo">
+    + Agregar Producto
+  </button>
+  <div class="title-text" aria-label="Título principal">
+    BIANCHI ULTRAMOTORS
+  </div>
+  <div class="contact-info" aria-label="Números de contacto">
+    995 093 671 &nbsp;&bull;&nbsp; 958 216 964
+  </div>
+</div>
+
+<header>
+  <h1>CATÁLOGO BIANCHI ULTRAMOTORS</h1>
+  <p>Explora bicicletas, cascos, motos y repuestos de calidad.</p>
+  <div class="search-bar">
+    <input
+      type="search"
+      id="search"
+      placeholder="Buscar productos..."
+      aria-label="Buscar productos en el catálogo"
+      autocomplete="off"
+    />
+  </div>
+</header>
+
+<nav role="navigation" aria-label="Filtros de categorías">
+  <button class="category-btn active" data-category="all" aria-pressed="true">Todas</button>
+  <button class="category-btn" data-category="bicicletas" aria-pressed="false">Bicicletas</button>
+  <button class="category-btn" data-category="cascos" aria-pressed="false">Cascos</button>
+  <button class="category-btn" data-category="motos" aria-pressed="false">Motos</button>
+  <button class="category-btn" data-category="repuestos" aria-pressed="false">Repuestos</button>
+</nav>
+
+<main class="container" id="catalog-container" aria-live="polite">
+  <section class="product-grid" id="product-grid" role="list" aria-label="Lista de productos disponibles">
+    <!-- Productos insertados por script -->
+  </section>
+</main>
+
+<footer>
+  &copy; 2024 ULTRAMOTORS & BIANCHI - Todos los derechos reservados.
+</footer>
+
+<!-- Modal para agregar producto -->
+<div id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+  <div id="modal">
+    <h2 id="modal-title">Agregar nuevo producto</h2>
+    <form id="add-product-form" novalidate>
+      <label for="product-name">Nombre *</label>
+      <input type="text" id="product-name" name="product-name" required aria-required="true" autocomplete="off" />
+
+      <label for="product-category">Categoría *</label>
+      <select id="product-category" name="product-category" required aria-required="true" >
+        <option value="">Selecciona una categoría</option>
+        <option value="bicicletas">Bicicletas</option>
+        <option value="cascos">Cascos</option>
+        <option value="motos">Motos</option>
+        <option value="repuestos">Repuestos</option>
+      </select>
+
+      <label for="product-description">Descripción *</label>
+      <textarea id="product-description" name="product-description" required aria-required="true"></textarea>
+
+      <label for="product-price">Precio *</label>
+      <input type="text" id="product-price" name="product-price" placeholder="$" required aria-required="true" autocomplete="off" />
+
+      <label for="product-image">URL de Imagen *</label>
+      <input type="text" id="product-image" name="product-image" placeholder="https://ejemplo.com/imagen.jpg" required aria-required="true" autocomplete="off" />
+
+      <div class="modal-buttons">
+        <button type="button" id="btn-cancel">Cancelar</button>
+        <button type="submit" id="btn-submit">Agregar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Datos iniciales
+  let products = [
+    // Bicicletas
+    {
+      id: 1,
+      category: 'bicicletas',
+      name: 'Bianchi Oltre XR4',
+      description: 'Bicicleta carretera aerodinámica con cuadro carbono, ideal para competición.',
+      price: '$3,500',
+      image: 'https://via.placeholder.com/300x200/ff5722/fff?text=Bianchi+Oltre+XR4',
+      alt: 'Bianchi Oltre XR4 Bicicleta'
+    },
+    {
+      id: 2,
+      category: 'bicicletas',
+      name: 'Bianchi Specialissima',
+      description: 'Diseño icónico y rendimiento excepcional para largas distancias.',
+      price: '$4,200',
+      image: 'https://via.placeholder.com/300x200/ff5722/fff?text=Bianchi+Specialissima',
+      alt: 'Bianchi Specialissima Bicicleta'
+    },
+    {
+      id: 3,
+      category: 'bicicletas',
+      name: 'Bianchi Methanol CV',
+      description: 'Bicicleta montaña full suspension para terrenos difíciles.',
+      price: '$2,800',
+      image: 'https://via.placeholder.com/300x200/ff5722/fff?text=Bianchi+Methanol+CV',
+      alt: 'Bianchi Methanol CV Bicicleta'
+    },
+
+    // Cascos
+    {
+      id: 4,
+      category: 'cascos',
+      name: 'Casco Bianchi Helmets Pro',
+      description: 'Casco aerodinámico para ciclismo de carretera con ventilación avanzada.',
+      price: '$150',
+      image: 'https://via.placeholder.com/300x200/ff7043/fff?text=Casco+Bianchi+Helmets+Pro',
+      alt: 'Casco Bianchi Helmets Pro'
+    },
+    {
+      id: 5,
+      category: 'cascos',
+      name: 'Casco Bianchi MTB Shield',
+      description: 'Casco montaña con visera y ajuste cómodo para aventuras.',
+      price: '$120',
+      image: 'https://via.placeholder.com/300x200/ff7043/fff?text=Casco+Bianchi+MTB+Shield',
+      alt: 'Casco Bianchi MTB Shield'
+    },
+
+    // Motos
+    {
+      id: 6,
+      category: 'motos',
+      name: 'Moto Bianchi Sport 125',
+      description: 'Motocicleta urbana de 125cc, eficiente y ágil.',
+      price: '$3,200',
+      image: 'https://via.placeholder.com/300x200/ff3d00/fff?text=Moto+Bianchi+Sport+125',
+      alt: 'Moto Bianchi Sport 125'
+    },
+    {
+      id: 7,
+      category: 'motos',
+      name: 'Moto Bianchi Adventure 250',
+      description: 'Moto off-road 250cc para terrenos variados y aventuras.',
+      price: '$4,500',
+      image: 'https://via.placeholder.com/300x200/ff3d00/fff?text=Moto+Bianchi+Adventure+250',
+      alt: 'Moto Bianchi Adventure 250'
+    },
+
+    // Repuestos
+    {
+      id: 8,
+      category: 'repuestos',
+      name: 'Neumático Bianchi Pro',
+      description: 'Neumático resistente para bicicletas de carretera.',
+      price: '$80',
+      image: 'https://via.placeholder.com/300x200/ff8a50/fff?text=Neumatico+Bianchi+Pro',
+      alt: 'Neumático Bianchi Pro'
+    },
+    {
+      id: 9,
+      category: 'repuestos',
+      name: 'Freno Disco Bianchi',
+      description: 'Sistema frenos disco hidráulico para mayor control.',
+      price: '$200',
+      image: 'https://via.placeholder.com/300x200/ff8a50/fff?text=Freno+Disco+Bianchi',
+      alt: 'Freno Disco Bianchi'
+    },
+    {
+      id: 10,
+      category: 'repuestos',
+      name: 'Cadena Bianchi Speed',
+      description: 'Cadena alta velocidad para transmisiones eficientes.',
+      price: '$50',
+      image: 'https://via.placeholder.com/300x200/ff8a50/fff?text=Cadena+Bianchi+Speed',
+      alt: 'Cadena Bianchi Speed'
+    }
+  ];
+
+  // Variables selectores DOM
+  const productGrid = document.getElementById('product-grid');
+  const searchInput = document.getElementById('search');
+  const categoryButtons = document.querySelectorAll('.category-btn');
+  const btnAddProduct = document.getElementById('btn-add-product');
+  const modalOverlay = document.getElementById('modal-overlay');
+  const modal = document.getElementById('modal');
+  const form = document.getElementById('add-product-form');
+  const btnCancel = document.getElementById('btn-cancel');
+
+  // Renderiza productos
+  function renderProducts(productList) {
+    if (productList.length === 0) {
+      productGrid.innerHTML = '<p style="color:#ff7043; font-weight:600; grid-column:1/-1; text-align:center;">No se encontraron productos.</p>';
+      return;
+    }
+    productGrid.innerHTML = '';
+    for (const product of productList) {
+      const card = document.createElement('article');
+      card.className = 'product-card';
+      card.setAttribute('role', 'listitem');
+      card.setAttribute('tabindex', '0');
+      card.dataset.id = product.id;
+
+      card.innerHTML = `
+        <img src="${product.image}" alt="${product.alt || product.name}" />
+        <div class="product-info">
+          <h3>${product.name}</h3>
+          <p>${product.description}</p>
+          <div class="price">${product.price}</div>
+        </div>
+        <button class="btn-delete" aria-label="Eliminar producto ${product.name}" title="Eliminar producto">×</button>
+        <a href="https://wa.me/51971808402?text=QUIERO%20MAS%20INFORMACION" target="_blank" rel="noopener noreferrer" class="btn-buy" aria-label="Comprar ${product.name} por WhatsApp">Comprar</a>
+      `;
+      productGrid.appendChild(card);
+    }
+    // Añadir eventos a botones eliminar
+    addDeleteListeners();
+  }
+
+  // Añade eventos a botones eliminar (dinámicos)
+  function addDeleteListeners() {
+    const deleteButtons = document.querySelectorAll('.btn-delete');
+    deleteButtons.forEach(btn => {
+      btn.onclick = () => {
+        const productCard = btn.closest('.product-card');
+        const id = parseInt(productCard.dataset.id);
+        if (confirm('¿Seguro que quieres eliminar este producto?')) {
+          products = products.filter(p => p.id !== id);
+          filterProducts();
+        }
+      }
+    });
+  }
+
+  // Filtra productos por búsqueda y categoría
+  function filterProducts() {
+    const query = searchInput.value.trim().toLowerCase();
+    const activeBtn = document.querySelector('.category-btn.active');
+    const activeCategory = activeBtn ? activeBtn.dataset.category : 'all';
+
+    const filtered = products.filter(prod => {
+      const categoryMatch = activeCategory === 'all' || prod.category === activeCategory;
+      const textMatch = prod.name.toLowerCase().includes(query);
+      return categoryMatch && textMatch;
+    });
+
+    renderProducts(filtered);
+  }
+
+  // Eventos búsqueda y categorías
+  searchInput.addEventListener('input', filterProducts);
+  categoryButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      categoryButtons.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      filterProducts();
+    });
+  });
+
+  // Mostrar modal al pulsar agregar producto
+  btnAddProduct.addEventListener('click', () => {
+    modalOverlay.classList.add('show');
+    form.reset();
+    // enfocamos el primer input
+    document.getElementById('product-name').focus();
+  });
+
+  // Ocultar modal función
+  function closeModal() {
+    modalOverlay.classList.remove('show');
+  }
+  btnCancel.addEventListener('click', closeModal);
+
+  // Cerrar modal al click en el overlay
+  modalOverlay.addEventListener('click', e => {
+    if (e.target === modalOverlay) {
+      closeModal();
+    }
+  });
+
+  // Enviar formulario
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    // Validar campos
+    const name = form['product-name'].value.trim();
+    const category = form['product-category'].value;
+    const description = form['product-description'].value.trim();
+    const price = form['product-price'].value.trim();
+    const image = form['product-image'].value.trim();
+
+    if (!name || !category || !description || !price || !image) {
+      alert('Por favor completa todos los campos.');
+      return;
+    }
+    // Crear nuevo producto con un id único
+    const newId = products.length ? Math.max(...products.map(p => p.id)) + 1 : 1;
+
+    products.push({
+      id: newId,
+      category,
+      name,
+      description,
+      price,
+      image,
+      alt: name
+    });
+
+    closeModal();
+    filterProducts();
+  });
+
+  // Render inicial
+  renderProducts(products);
+</script>
+
+</body>
+</html>
